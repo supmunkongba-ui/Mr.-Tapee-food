@@ -115,7 +115,7 @@
       font-size: 0.88rem;
       color: #94a3b8;
       text-align: left;
-      margin: 20px 0 10px;
+      margin: 22px 0 10px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -146,6 +146,12 @@
       transform: scale(0.98);
       border-color: #f97316;
     }
+    .product-card.tm-card {
+      border-color: rgba(14, 165, 233, 0.3);
+    }
+    .product-card.tm-card:active {
+      border-color: #38bdf8;
+    }
     .product-top {
       display: flex;
       align-items: center;
@@ -158,6 +164,10 @@
       padding: 3px 8px;
       border-radius: 6px;
       font-weight: 600;
+    }
+    .tm-tag {
+      background: rgba(14, 165, 233, 0.15);
+      color: #38bdf8;
     }
     .price-promo {
       font-size: 0.75rem;
@@ -185,6 +195,10 @@
       gap: 8px;
       box-shadow: 0 4px 10px rgba(249, 115, 22, 0.35);
       letter-spacing: 0.3px;
+    }
+    .btn-view-thaimart {
+      background: linear-gradient(90deg, #0284c7, #1d4ed8);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.35);
     }
     .btn-view-large i {
       font-size: 0.95rem;
@@ -235,20 +249,15 @@
     .shopee {
       background: linear-gradient(90deg, #ee4d2d 0%, #ff5722 100%);
     }
+    .thaimart {
+      background: linear-gradient(90deg, #0284c7 0%, #1d4ed8 100%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
     .lazada {
       background: linear-gradient(90deg, #0f146d 0%, #000083 60%, #f36f21 100%);
     }
-    .tiktok {
-      background: linear-gradient(90deg, #111827 0%, #000000 100%);
-      border: 1px solid #374151;
-    }
-    /* ปุ่มไทวัสดุ & Thaimart */
     .thaiwatsadu {
       background: linear-gradient(90deg, #c8102e 0%, #991b1b 100%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-    .thaimart {
-      background: linear-gradient(90deg, #0284c7 0%, #1d4ed8 100%);
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
@@ -300,8 +309,9 @@
       <div class="deal-badge">สิทธิ์จำนวนจำกัด</div>
     </div>
 
+    <!-- หมวดที่ 1: สินค้า Shopee -->
     <div class="section-title">
-      <i class="fa-solid fa-fire" style="color: #f97316;"></i> เมนูป้ายยา & สินค้าสั่งซ้ำบ่อยที่สุด
+      <i class="fa-solid fa-fire" style="color: #f97316;"></i> เมนูป้ายยา & สินค้าสั่งซ้ำบ่อยที่สุด (Shopee)
     </div>
 
     <div class="product-grid">
@@ -354,6 +364,97 @@
       </a>
     </div>
 
+    <!-- หมวดที่ 2: สินค้า Thaimart -->
+    <div class="section-title">
+      <i class="fa-solid fa-basket-shopping" style="color: #38bdf8;"></i> พิกัดน้ำพริก & ของอร่อยแบรนด์ไทย (Thaimart ส่งฟรี)
+    </div>
+
+    <div class="product-grid">
+      <!-- 1. ปลาร้าบอง ร้านแม่ปุ้ยปลาส้ม -->
+      <a href="https://app.thaimart.com/p/BFZLfpok" class="product-card tm-card" target="_blank">
+        <div class="product-top">
+          <span class="product-tag tm-tag">🌶️ แซ่บนัวถึงเครื่อง</span>
+          <span class="price-promo"><i class="fa-solid fa-truck-fast"></i> ฿80 • ส่งฟรี</span>
+        </div>
+        <div class="product-name">ปลาร้าบอง ร้านแม่ปุ้ยปลาส้ม (แบบสุก) หอมสมุนไพร</div>
+        <div class="btn-view-large btn-view-thaimart">
+          <i class="fa-solid fa-basket-shopping"></i> กดสั่งซื้อสินค้านี้ (Thaimart) <i class="fa-solid fa-chevron-right"></i>
+        </div>
+      </a>
+
+      <!-- 2. น้ำพริกปลาร้าตาแดงสูตรแม่หลวงแดง -->
+      <a href="https://app.thaimart.com/p/W4A9wkUW" class="product-card tm-card" target="_blank">
+        <div class="product-top">
+          <span class="product-tag tm-tag">🔥 ลด 20% มี COD</span>
+          <span class="price-promo"><i class="fa-solid fa-tag"></i> เริ่มต้น ฿20 • ส่งฟรี</span>
+        </div>
+        <div class="product-name">น้ำพริกปลาร้าตาแดง สูตรแม่หลวงแดง ขนาด 80 กรัม</div>
+        <div class="btn-view-large btn-view-thaimart">
+          <i class="fa-solid fa-basket-shopping"></i> กดสั่งซื้อสินค้านี้ (Thaimart) <i class="fa-solid fa-chevron-right"></i>
+        </div>
+      </a>
+
+      <!-- 3. น้ำพริกเผาผัด แถมฟรีหมูแดดเดียว -->
+      <a href="https://app.thaimart.com/p/YkD3lQBy" class="product-card tm-card" target="_blank">
+        <div class="product-top">
+          <span class="product-tag tm-tag">🎁 เซตสุดคุ้ม แถมฟรี!</span>
+          <span class="price-promo"><i class="fa-solid fa-tag"></i> ฿37 • ส่งฟรี</span>
+        </div>
+        <div class="product-name">น้ำพริกเผาผัด สูตรเข้มข้น 90 กรัม แถมฟรี! หมูแดดเดียวทอด 1 ถุง</div>
+        <div class="btn-view-large btn-view-thaimart">
+          <i class="fa-solid fa-basket-shopping"></i> กดสั่งซื้อสินค้านี้ (Thaimart) <i class="fa-solid fa-chevron-right"></i>
+        </div>
+      </a>
+
+      <!-- 4. น้ำพริกปลาจิงจั้ง -->
+      <a href="https://app.thaimart.com/p/6R7cdCx3" class="product-card tm-card" target="_blank">
+        <div class="product-top">
+          <span class="product-tag tm-tag">🐟 กรอบอร่อย มี COD</span>
+          <span class="price-promo"><i class="fa-solid fa-tag"></i> ฿49 • ส่งฟรี</span>
+        </div>
+        <div class="product-name">น้ำพริกปลาจิงจั้ง ขนาด 150 กรัม กรอบเคี้ยวเพลิน</div>
+        <div class="btn-view-large btn-view-thaimart">
+          <i class="fa-solid fa-basket-shopping"></i> กดสั่งซื้อสินค้านี้ (Thaimart) <i class="fa-solid fa-chevron-right"></i>
+        </div>
+      </a>
+
+      <!-- 5. น้ำพริกหมูหยอง นาย ฮ. -->
+      <a href="https://app.thaimart.com/p/Pq6mQz1v" class="product-card tm-card" target="_blank">
+        <div class="product-top">
+          <span class="product-tag tm-tag">🐷 ของฝากขอนแก่น มี อย.</span>
+          <span class="price-promo"><i class="fa-solid fa-tag"></i> ฿65 • ส่งฟรี</span>
+        </div>
+        <div class="product-name">น้ำพริกหมูหยอง นาย ฮ. ขนาด 100 กรัม หอมกรอบอร่อย</div>
+        <div class="btn-view-large btn-view-thaimart">
+          <i class="fa-solid fa-basket-shopping"></i> กดสั่งซื้อสินค้านี้ (Thaimart) <i class="fa-solid fa-chevron-right"></i>
+        </div>
+      </a>
+
+      <!-- 6. แจ่วบองปลาร้า แบรนด์นัวบ้านคุณยาย -->
+      <a href="https://app.thaimart.com/p/KOQMLRUH" class="product-card tm-card" target="_blank">
+        <div class="product-top">
+          <span class="product-tag tm-tag">✨ สูตรต้นตำรับ มี อย.</span>
+          <span class="price-promo"><i class="fa-solid fa-tag"></i> ฿139 • ส่งฟรี</span>
+        </div>
+        <div class="product-name">แจ่วบองปลาร้า 180 กรัม แบรนด์นัวบ้านคุณยาย</div>
+        <div class="btn-view-large btn-view-thaimart">
+          <i class="fa-solid fa-basket-shopping"></i> กดสั่งซื้อสินค้านี้ (Thaimart) <i class="fa-solid fa-chevron-right"></i>
+        </div>
+      </a>
+
+      <!-- 7. สินค้าจากลิงก์ ksOEEopo (แก้ชื่อสินค้าตรงนี้ได้) -->
+      <a href="https://app.thaimart.com/p/ksOEEopo" class="product-card tm-card" target="_blank">
+        <div class="product-top">
+          <span class="product-tag tm-tag">⭐ สินค้าแนะนำ</span>
+          <span class="price-promo"><i class="fa-solid fa-bolt"></i> เช็คราคาโปรโมชั่น</span>
+        </div>
+        <div class="product-name">เมนูแนะนำรสเด็ด คัดพิเศษจาก Thaimart</div>
+        <div class="btn-view-large btn-view-thaimart">
+          <i class="fa-solid fa-basket-shopping"></i> กดสั่งซื้อสินค้านี้ (Thaimart) <i class="fa-solid fa-chevron-right"></i>
+        </div>
+      </a>
+    </div>
+
     <div class="section-title">
       <i class="fa-solid fa-store" style="color: #38bdf8;"></i> เลือกช้อปผ่านแอปโปรดของคุณ
     </div>
@@ -369,12 +470,12 @@
         <i class="fa-solid fa-chevron-right link-arrow"></i>
       </a>
 
-      <!-- TikTok (อันดับ 2) -->
-      <a href="#" class="link-card tiktok" target="_blank">
-        <i class="fa-brands fa-tiktok"></i>
+      <!-- Thaimart (อันดับ 2 - ย้ายมาไว้ใกล้ Shopee) -->
+      <a href="https://app.thaimart.com/" class="link-card thaimart" target="_blank">
+        <i class="fa-solid fa-basket-shopping"></i>
         <div class="link-content">
-          <div>ดูรีวิวใน TikTok & ช้อปตะกร้าส้ม</div>
-          <span class="link-subtext">มีไลฟ์สดแจกโค้ดลดทุกวัน</span>
+          <div>ช้อปสินค้าแบรนด์ไทย Thaimart (รหัสแนะนำ: AF068179)</div>
+          <span class="link-subtext">ของกิน ของใช้ทั่วไป สินค้าไทยของแท้ • ส่งฟรีทุกวัน</span>
         </div>
         <i class="fa-solid fa-chevron-right link-arrow"></i>
       </a>
@@ -390,9 +491,9 @@
       </a>
     </div>
 
-    <!-- ส่วนที่เพิ่มใหม่: ไทวัสดุ & Thaimart -->
+    <!-- ส่วนไทวัสดุ -->
     <div class="section-title">
-      <i class="fa-solid fa-house-chimney" style="color: #fbbf24;"></i> พิกัดของใช้ในบ้าน เครื่องใช้ไฟฟ้า & วัสดุก่อสร้าง
+      <i class="fa-solid fa-house-chimney" style="color: #fbbf24;"></i> พิกัดของใช้ในบ้าน & วัสดุก่อสร้าง
     </div>
 
     <div class="links">
@@ -402,16 +503,6 @@
         <div class="link-content">
           <div>ช้อปออนไลน์ ไทวัสดุ (Thai Watsadu)</div>
           <span class="link-subtext">วัสดุก่อสร้าง ของแต่งบ้าน อุปกรณ์ช่าง • โปรลดแรง</span>
-        </div>
-        <i class="fa-solid fa-chevron-right link-arrow"></i>
-      </a>
-
-      <!-- Thaimart (ใส่ลิงก์แทน #) -->
-      <a href="#" class="link-card thaimart" target="_blank">
-        <i class="fa-solid fa-plug"></i>
-        <div class="link-content">
-          <div>ช้อปเครื่องใช้ไฟฟ้า Thaimart (ไทยมาร์ท)</div>
-          <span class="link-subtext">ทีวี แอร์ ตู้เย็น เครื่องใช้ไฟฟ้า • ของแท้มีประกัน</span>
         </div>
         <i class="fa-solid fa-chevron-right link-arrow"></i>
       </a>
