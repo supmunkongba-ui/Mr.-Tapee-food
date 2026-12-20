@@ -7,7 +7,7 @@
   
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
@@ -17,37 +17,40 @@
       padding: 0;
       font-family: 'Prompt', -apple-system, sans-serif;
     }
+
     body {
-      background: radial-gradient(circle at top, #1e293b, #0f172a);
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 65%);
       color: #f8fafc;
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 24px 14px 40px;
+      padding: 20px 14px 48px;
     }
+
     .container {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       text-align: center;
     }
 
+    /* Profile Header */
     .profile-wrapper {
       position: relative;
       display: inline-block;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .profile-img {
-      width: 90px;
-      height: 90px;
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
       border: 3px solid #f97316;
       object-fit: cover;
-      box-shadow: 0 0 20px rgba(249, 115, 22, 0.4);
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.35);
     }
     .verified-badge {
       position: absolute;
-      bottom: 4px;
-      right: 4px;
+      bottom: 3px;
+      right: 3px;
       background: #3b82f6;
       color: #fff;
       border-radius: 50%;
@@ -60,30 +63,30 @@
       border: 2px solid #0f172a;
     }
     h1 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
-      letter-spacing: 0.2px;
       margin-bottom: 4px;
       color: #ffffff;
     }
     .tagline {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #cbd5e1;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .stats-bar {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       padding: 4px 14px;
       border-radius: 20px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #fbbf24;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
+    /* Promo Banner */
     .deal-banner {
       background: linear-gradient(90deg, #b91c1c, #dc2626);
       border-radius: 12px;
@@ -91,12 +94,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
+      gap: 8px;
+      margin-bottom: 16px;
       box-shadow: 0 4px 14px rgba(220, 38, 38, 0.3);
-      animation: pulse-glow 2s infinite;
+      animation: pulse-glow 2.2s infinite;
     }
     .deal-banner span {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: #fff;
       text-align: left;
@@ -104,177 +108,296 @@
     .deal-banner .deal-badge {
       background: #fef08a;
       color: #854d0e;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
       white-space: nowrap;
     }
 
-    .section-title {
-      font-size: 0.88rem;
-      color: #94a3b8;
-      text-align: left;
-      margin: 22px 0 10px;
-      display: flex;
-      align-items: center;
+    /* Sticky Category Tabs */
+    .tabs-wrapper {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.76rem;
       font-weight: 600;
+      padding: 8px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .tab-btn i {
+      font-size: 0.9rem;
+    }
+    .tab-btn.active[data-filter="all"] {
+      background: #334155;
+      color: #ffffff;
+    }
+    .tab-btn.active[data-filter="shopee"] {
+      background: linear-gradient(135deg, #ee4d2d, #ff5722);
+      color: #ffffff;
+    }
+    .tab-btn.active[data-filter="thaimart"] {
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      color: #ffffff;
+    }
+    .tab-btn.active[data-filter="others"] {
+      background: linear-gradient(135deg, #b91c1c, #7c3aed);
+      color: #ffffff;
     }
 
-    /* Product Cards */
-    .product-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 20px;
+    /* Affiliate Group Container */
+    .aff-group {
+      background: rgba(30, 41, 59, 0.55);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      transition: opacity 0.2s ease;
     }
-    .product-card {
-      background: rgba(30, 41, 59, 0.9);
-      border: 1.5px solid rgba(249, 115, 22, 0.25);
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s, border-color 0.2s;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    .aff-group.hidden {
+      display: none;
     }
-    .product-card:active {
-      transform: scale(0.98);
-      border-color: #f97316;
+    .aff-group.group-shopee {
+      border-top: 3px solid #ee4d2d;
     }
-    .product-card.tm-card {
-      border-color: rgba(14, 165, 233, 0.3);
+    .aff-group.group-thaimart {
+      border-top: 3px solid #0ea5e9;
     }
-    .product-card.tm-card:active {
-      border-color: #38bdf8;
+    .aff-group.group-others {
+      border-top: 3px solid #f59e0b;
     }
-    .product-top {
+
+    /* Group Header */
+    .group-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .product-tag {
-      font-size: 0.72rem;
-      background: rgba(249, 115, 22, 0.15);
-      color: #fb923c;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-weight: 600;
+    .group-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .tm-tag {
-      background: rgba(14, 165, 233, 0.15);
-      color: #38bdf8;
-    }
-    .price-promo {
-      font-size: 0.75rem;
-      color: #10b981;
-      font-weight: 600;
-    }
-    .product-name {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: #f8fafc;
-      line-height: 1.4;
-      text-align: left;
-    }
-    
-    .btn-view-large {
-      background: linear-gradient(90deg, #f97316, #ea580c);
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 10px 14px;
+    .group-icon {
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 10px rgba(249, 115, 22, 0.35);
-      letter-spacing: 0.3px;
+      font-size: 1.05rem;
+      color: #fff;
+      flex-shrink: 0;
     }
-    .btn-view-thaimart {
-      background: linear-gradient(90deg, #0284c7, #1d4ed8);
-      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.35);
+    .icon-shopee { background: linear-gradient(135deg, #ee4d2d, #ff6b35); }
+    .icon-thaimart { background: linear-gradient(135deg, #0284c7, #2563eb); }
+    .icon-others { background: linear-gradient(135deg, #d97706, #b91c1c); }
+
+    .group-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
     }
-    .btn-view-large i {
-      font-size: 0.95rem;
+    .group-sub {
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+    .count-pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      white-space: nowrap;
     }
 
-    .links {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .link-card {
+    /* Referral Code Bar (Thaimart) */
+    .ref-bar {
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
-      padding: 14px 18px;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.76rem;
+    }
+    .ref-bar strong {
+      color: #fde047;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+    .btn-copy {
+      background: #fde047;
+      color: #0f172a;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-copy.copied {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    /* Compact Product Cards */
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .product-item {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .product-item:active {
+      transform: scale(0.985);
+    }
+    .product-item.sp-item:hover { border-color: rgba(249, 115, 22, 0.55); }
+    .product-item.tm-item:hover { border-color: rgba(56, 189, 248, 0.55); }
+
+    .item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .badge-sp { background: rgba(249, 115, 22, 0.18); color: #fb923c; }
+    .badge-tm { background: rgba(14, 165, 233, 0.18); color: #38bdf8; }
+
+    .price-text {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #34d399;
+    }
+    .item-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #f8fafc;
+      line-height: 1.4;
+    }
+    .item-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .cta-sp {
+      background: linear-gradient(90deg, #ee4d2d, #f97316);
+    }
+    .cta-tm {
+      background: linear-gradient(90deg, #0284c7, #1d4ed8);
+    }
+
+    /* Storefront Link Button inside Group */
+    .store-link-btn {
+      display: flex;
+      align-items: center;
+      padding: 12px 14px;
       border-radius: 12px;
       text-decoration: none;
       color: #ffffff;
       font-weight: 600;
-      font-size: 0.95rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      font-size: 0.88rem;
       transition: transform 0.15s ease;
-      position: relative;
     }
-    .link-card:active {
-      transform: scale(0.98);
-    }
-    .link-card i {
-      font-size: 1.3rem;
+    .store-link-btn:active { transform: scale(0.98); }
+    .store-link-btn i.main-ico {
+      font-size: 1.2rem;
       margin-right: 12px;
       width: 22px;
       text-align: center;
     }
-    .link-content {
+    .store-link-content {
       flex-grow: 1;
-      text-align: left;
     }
-    .link-subtext {
+    .store-link-sub {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       opacity: 0.85;
       font-weight: 400;
     }
-    .link-arrow {
-      font-size: 0.8rem;
-      opacity: 0.7;
+
+    .bg-shopee { background: linear-gradient(90deg, #ee4d2d, #ff5722); }
+    .bg-thaimart { background: linear-gradient(90deg, #0369a1, #1d4ed8); }
+    .bg-lazada { background: linear-gradient(90deg, #0f146d 0%, #000083 55%, #f36f21 100%); }
+    .bg-thaiwatsadu { background: linear-gradient(90deg, #c8102e, #991b1b); }
+
+    .others-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .shopee {
-      background: linear-gradient(90deg, #ee4d2d 0%, #ff5722 100%);
-    }
-    .thaimart {
-      background: linear-gradient(90deg, #0284c7 0%, #1d4ed8 100%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-    .lazada {
-      background: linear-gradient(90deg, #0f146d 0%, #000083 60%, #f36f21 100%);
-    }
-    .thaiwatsadu {
-      background: linear-gradient(90deg, #c8102e 0%, #991b1b 100%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
+    /* Footer */
     .visitor-box {
-      margin-top: 28px;
+      margin-top: 12px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.7);
       padding: 6px 14px;
       border-radius: 20px;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #94a3b8;
     }
     .footer-text {
-      margin-top: 14px;
+      margin-top: 12px;
       font-size: 0.72rem;
       color: #64748b;
       line-height: 1.5;
@@ -282,7 +405,7 @@
 
     @keyframes pulse-glow {
       0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(220, 38, 38, 0.4); }
-      50% { transform: scale(1.01); box-shadow: 0 0 18px rgba(220, 38, 38, 0.7); }
+      50% { transform: scale(1.01); box-shadow: 0 0 18px rgba(220, 38, 38, 0.65); }
     }
   </style>
 </head>
@@ -290,6 +413,7 @@
 
   <div class="container">
     
+    <!-- Header โปรไฟล์ -->
     <div class="profile-wrapper">
       <img class="profile-img" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=200&auto=format&fit=crop&q=80" alt="Mr. Tapee Food">
       <div class="verified-badge"><i class="fa-solid fa-check"></i></div>
@@ -309,205 +433,261 @@
       <div class="deal-badge">สิทธิ์จำนวนจำกัด</div>
     </div>
 
-    <!-- หมวดที่ 1: สินค้า Shopee -->
-    <div class="section-title">
-      <i class="fa-solid fa-fire" style="color: #f97316;"></i> เมนูป้ายยา & สินค้าสั่งซ้ำบ่อยที่สุด (Shopee)
-    </div>
-
-    <div class="product-grid">
-      <!-- 1. น้ำพริกแคปหมู -->
-      <a href="https://s.shopee.co.th/2BEPNCBVuo" class="product-card" target="_blank">
-        <div class="product-top">
-          <span class="product-tag">🔥 ขายดีอันดับ 1</span>
-          <span class="price-promo"><i class="fa-solid fa-tag"></i> เช็คราคาโปรโมชั่น</span>
-        </div>
-        <div class="product-name">น้ำพริกแคปหมู คลุกเคล้าเครื่องแน่น รสกลมกล่อม</div>
-        <div class="btn-view-large">
-          <i class="fa-solid fa-cart-shopping"></i> กดสั่งซื้อสินค้านี้ (Shopee) <i class="fa-solid fa-chevron-right"></i>
-        </div>
-      </a>
-
-      <!-- 2. แคปหมูดั้งเดิม ติดมันและไม่ติดมัน -->
-      <a href="https://s.shopee.co.th/8Kp2ikrWeP" class="product-card" target="_blank">
-        <div class="product-top">
-          <span class="product-tag">✨ แนะนำต้องลอง</span>
-          <span class="price-promo"><i class="fa-solid fa-ticket"></i> เก็บโค้ดลดเพิ่ม</span>
-        </div>
-        <div class="product-name">แคปหมูดั้งเดิม (ติดมัน / ไม่ติดมัน) กรอบฟู ไม่อมน้ำมัน</div>
-        <div class="btn-view-large">
-          <i class="fa-solid fa-cart-shopping"></i> กดสั่งซื้อสินค้านี้ (Shopee) <i class="fa-solid fa-chevron-right"></i>
-        </div>
-      </a>
-
-      <!-- 3. น้ำพริกหนุ่ม -->
-      <a href="https://s.shopee.co.th/4LItxvgUzo" class="product-card" target="_blank">
-        <div class="product-top">
-          <span class="product-tag">🌶️ คู่หูความอร่อย</span>
-          <span class="price-promo"><i class="fa-solid fa-fire-flame-curved"></i> ลดราคาพิเศษ</span>
-        </div>
-        <div class="product-name">น้ำพริกหนุ่มสูตรดั้งเดิม เผ็ดมาก เผ็ดน้อย จิ้มฟินเข้ากันสุดๆ</div>
-        <div class="btn-view-large">
-          <i class="fa-solid fa-cart-shopping"></i> กดสั่งซื้อสินค้านี้ (Shopee) <i class="fa-solid fa-chevron-right"></i>
-        </div>
-      </a>
-
-      <!-- 4. มะขามแช่อิ่ม -->
-      <a href="https://s.shopee.co.th/5foHl45ZCc" class="product-card" target="_blank">
-        <div class="product-top">
-          <span class="product-tag">🤤 เปรี้ยวอมหวาน แก้ง่วง</span>
-          <span class="price-promo"><i class="fa-solid fa-bolt"></i> จัดส่งสดใหม่</span>
-        </div>
-        <div class="product-name">มะขามแช่อิ่มข้อใหญ่ เนื้อแน่นกรอบ ฟรีพริกเกลือสูตรเด็ดแซ่บซี๊ด</div>
-        <div class="btn-view-large">
-          <i class="fa-solid fa-cart-shopping"></i> กดสั่งซื้อสินค้านี้ (Shopee) <i class="fa-solid fa-chevron-right"></i>
-        </div>
-      </a>
-    </div>
-
-    <!-- หมวดที่ 2: สินค้า Thaimart -->
-    <div class="section-title">
-      <i class="fa-solid fa-basket-shopping" style="color: #38bdf8;"></i> พิกัดน้ำพริก & ของอร่อยแบรนด์ไทย (Thaimart ส่งฟรี)
-    </div>
-
-    <div class="product-grid">
-      <!-- 1. ปลาร้าบอง ร้านแม่ปุ้ยปลาส้ม -->
-      <a href="https://app.thaimart.com/p/BFZLfpok" class="product-card tm-card" target="_blank">
-        <div class="product-top">
-          <span class="product-tag tm-tag">🌶️ แซ่บนัวถึงเครื่อง</span>
-          <span class="price-promo"><i class="fa-solid fa-truck-fast"></i> ฿80 • ส่งฟรี</span>
-        </div>
-        <div class="product-name">ปลาร้าบอง ร้านแม่ปุ้ยปลาส้ม (แบบสุก) หอมสมุนไพร</div>
-        <div class="btn-view-large btn-view-thaimart">
-          <i class="fa-solid fa-basket-shopping"></i> กดสั่งซื้อสินค้านี้ (Thaimart) <i class="fa-solid fa-chevron-right"></i>
-        </div>
-      </a>
-
-      <!-- 2. น้ำพริกปลาร้าตาแดงสูตรแม่หลวงแดง -->
-      <a href="https://app.thaimart.com/p/W4A9wkUW" class="product-card tm-card" target="_blank">
-        <div class="product-top">
-          <span class="product-tag tm-tag">🔥 ลด 20% มี COD</span>
-          <span class="price-promo"><i class="fa-solid fa-tag"></i> เริ่มต้น ฿20 • ส่งฟรี</span>
-        </div>
-        <div class="product-name">น้ำพริกปลาร้าตาแดง สูตรแม่หลวงแดง ขนาด 80 กรัม</div>
-        <div class="btn-view-large btn-view-thaimart">
-          <i class="fa-solid fa-basket-shopping"></i> กดสั่งซื้อสินค้านี้ (Thaimart) <i class="fa-solid fa-chevron-right"></i>
-        </div>
-      </a>
-
-      <!-- 3. น้ำพริกเผาผัด แถมฟรีหมูแดดเดียว -->
-      <a href="https://app.thaimart.com/p/YkD3lQBy" class="product-card tm-card" target="_blank">
-        <div class="product-top">
-          <span class="product-tag tm-tag">🎁 เซตสุดคุ้ม แถมฟรี!</span>
-          <span class="price-promo"><i class="fa-solid fa-tag"></i> ฿37 • ส่งฟรี</span>
-        </div>
-        <div class="product-name">น้ำพริกเผาผัด สูตรเข้มข้น 90 กรัม แถมฟรี! หมูแดดเดียวทอด 1 ถุง</div>
-        <div class="btn-view-large btn-view-thaimart">
-          <i class="fa-solid fa-basket-shopping"></i> กดสั่งซื้อสินค้านี้ (Thaimart) <i class="fa-solid fa-chevron-right"></i>
-        </div>
-      </a>
-
-      <!-- 4. น้ำพริกปลาจิงจั้ง -->
-      <a href="https://app.thaimart.com/p/6R7cdCx3" class="product-card tm-card" target="_blank">
-        <div class="product-top">
-          <span class="product-tag tm-tag">🐟 กรอบอร่อย มี COD</span>
-          <span class="price-promo"><i class="fa-solid fa-tag"></i> ฿49 • ส่งฟรี</span>
-        </div>
-        <div class="product-name">น้ำพริกปลาจิงจั้ง ขนาด 150 กรัม กรอบเคี้ยวเพลิน</div>
-        <div class="btn-view-large btn-view-thaimart">
-          <i class="fa-solid fa-basket-shopping"></i> กดสั่งซื้อสินค้านี้ (Thaimart) <i class="fa-solid fa-chevron-right"></i>
-        </div>
-      </a>
-
-      <!-- 5. น้ำพริกหมูหยอง นาย ฮ. -->
-      <a href="https://app.thaimart.com/p/Pq6mQz1v" class="product-card tm-card" target="_blank">
-        <div class="product-top">
-          <span class="product-tag tm-tag">🐷 ของฝากขอนแก่น มี อย.</span>
-          <span class="price-promo"><i class="fa-solid fa-tag"></i> ฿65 • ส่งฟรี</span>
-        </div>
-        <div class="product-name">น้ำพริกหมูหยอง นาย ฮ. ขนาด 100 กรัม หอมกรอบอร่อย</div>
-        <div class="btn-view-large btn-view-thaimart">
-          <i class="fa-solid fa-basket-shopping"></i> กดสั่งซื้อสินค้านี้ (Thaimart) <i class="fa-solid fa-chevron-right"></i>
-        </div>
-      </a>
-
-      <!-- 6. แจ่วบองปลาร้า แบรนด์นัวบ้านคุณยาย -->
-      <a href="https://app.thaimart.com/p/KOQMLRUH" class="product-card tm-card" target="_blank">
-        <div class="product-top">
-          <span class="product-tag tm-tag">✨ สูตรต้นตำรับ มี อย.</span>
-          <span class="price-promo"><i class="fa-solid fa-tag"></i> ฿139 • ส่งฟรี</span>
-        </div>
-        <div class="product-name">แจ่วบองปลาร้า 180 กรัม แบรนด์นัวบ้านคุณยาย</div>
-        <div class="btn-view-large btn-view-thaimart">
-          <i class="fa-solid fa-basket-shopping"></i> กดสั่งซื้อสินค้านี้ (Thaimart) <i class="fa-solid fa-chevron-right"></i>
-        </div>
-      </a>
-
-      <!-- 7. สินค้าจากลิงก์ ksOEEopo (แก้ชื่อสินค้าตรงนี้ได้) -->
-      <a href="https://app.thaimart.com/p/ksOEEopo" class="product-card tm-card" target="_blank">
-        <div class="product-top">
-          <span class="product-tag tm-tag">⭐ สินค้าแนะนำ</span>
-          <span class="price-promo"><i class="fa-solid fa-bolt"></i> เช็คราคาโปรโมชั่น</span>
-        </div>
-        <div class="product-name">เมนูแนะนำรสเด็ด คัดพิเศษจาก Thaimart</div>
-        <div class="btn-view-large btn-view-thaimart">
-          <i class="fa-solid fa-basket-shopping"></i> กดสั่งซื้อสินค้านี้ (Thaimart) <i class="fa-solid fa-chevron-right"></i>
-        </div>
-      </a>
-    </div>
-
-    <div class="section-title">
-      <i class="fa-solid fa-store" style="color: #38bdf8;"></i> เลือกช้อปผ่านแอปโปรดของคุณ
-    </div>
-
-    <div class="links">
-      <!-- Shopee (อันดับ 1) -->
-      <a href="https://collshp.com/mr.tapee.food?view=storefront" class="link-card shopee" target="_blank">
+    <!-- แถบเลือกกลุ่ม Affiliate (Sticky) -->
+    <div class="tabs-wrapper" role="tablist">
+      <button class="tab-btn active" data-filter="all" onclick="filterGroup('all', this)">
+        <i class="fa-solid fa-border-all"></i>
+        <span>ทั้งหมด</span>
+      </button>
+      <button class="tab-btn" data-filter="shopee" onclick="filterGroup('shopee', this)">
         <i class="fa-solid fa-bag-shopping"></i>
-        <div class="link-content">
-          <div>หน้ารวมสินค้าใน Shopee</div>
-          <span class="link-subtext">ส่งไว • มีโค้ดส่งฟรี & ส่วนลดร้านค้า</span>
-        </div>
-        <i class="fa-solid fa-chevron-right link-arrow"></i>
-      </a>
-
-      <!-- Thaimart (อันดับ 2 - ย้ายมาไว้ใกล้ Shopee) -->
-      <a href="https://app.thaimart.com/" class="link-card thaimart" target="_blank">
+        <span>Shopee</span>
+      </button>
+      <button class="tab-btn" data-filter="thaimart" onclick="filterGroup('thaimart', this)">
         <i class="fa-solid fa-basket-shopping"></i>
-        <div class="link-content">
-          <div>ช้อปสินค้าแบรนด์ไทย Thaimart (รหัสแนะนำ: AF068179)</div>
-          <span class="link-subtext">ของกิน ของใช้ทั่วไป สินค้าไทยของแท้ • ส่งฟรีทุกวัน</span>
-        </div>
-        <i class="fa-solid fa-chevron-right link-arrow"></i>
-      </a>
-
-      <!-- Lazada (อันดับ 3) -->
-      <a href="#" class="link-card lazada" target="_blank">
-        <i class="fa-solid fa-cart-shopping"></i>
-        <div class="link-content">
-          <div>หน้ารวมสินค้าใน Lazada LazMall</div>
-          <span class="link-subtext">รับประกันของแท้ • คูปองเงินคืน LazCoins</span>
-        </div>
-        <i class="fa-solid fa-chevron-right link-arrow"></i>
-      </a>
+        <span>Thaimart</span>
+      </button>
+      <button class="tab-btn" data-filter="others" onclick="filterGroup('others', this)">
+        <i class="fa-solid fa-store"></i>
+        <span>ร้านอื่นๆ</span>
+      </button>
     </div>
 
-    <!-- ส่วนไทวัสดุ -->
-    <div class="section-title">
-      <i class="fa-solid fa-house-chimney" style="color: #fbbf24;"></i> พิกัดของใช้ในบ้าน & วัสดุก่อสร้าง
-    </div>
-
-    <div class="links">
-      <!-- ไทวัสดุ (ใส่ลิงก์แทน #) -->
-      <a href="#" class="link-card thaiwatsadu" target="_blank">
-        <i class="fa-solid fa-screwdriver-wrench"></i>
-        <div class="link-content">
-          <div>ช้อปออนไลน์ ไทวัสดุ (Thai Watsadu)</div>
-          <span class="link-subtext">วัสดุก่อสร้าง ของแต่งบ้าน อุปกรณ์ช่าง • โปรลดแรง</span>
+    <!-- ==========================================
+         กลุ่มที่ 1: SHOPEE AFFILIATE
+         ========================================== -->
+    <section class="aff-group group-shopee" data-category="shopee">
+      <div class="group-header">
+        <div class="group-title-wrap">
+          <div class="group-icon icon-shopee"><i class="fa-solid fa-bag-shopping"></i></div>
+          <div>
+            <div class="group-title">Shopee พิกัดของกินขายดี</div>
+            <div class="group-sub">ส่งไว • มีโค้ดส่งฟรี & ส่วนลดร้านค้า</div>
+          </div>
         </div>
-        <i class="fa-solid fa-chevron-right link-arrow"></i>
-      </a>
-    </div>
+        <span class="count-pill">4 รายการ</span>
+      </div>
 
+      <div class="product-list">
+        <!-- 1. น้ำพริกแคปหมู -->
+        <a href="https://s.shopee.co.th/2BEPNCBVuo" class="product-item sp-item" target="_blank">
+          <div class="item-meta">
+            <span class="badge badge-sp">🔥 ขายดีอันดับ 1</span>
+            <span class="price-text"><i class="fa-solid fa-tag"></i> เช็คราคาโปรโมชั่น</span>
+          </div>
+          <div class="item-title">น้ำพริกแคปหมู คลุกเคล้าเครื่องแน่น รสกลมกล่อม</div>
+          <div class="item-cta cta-sp">
+            <i class="fa-solid fa-cart-shopping"></i> สั่งซื้อผ่าน Shopee <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+
+        <!-- 2. แคปหมูดั้งเดิม -->
+        <a href="https://s.shopee.co.th/8Kp2ikrWeP" class="product-item sp-item" target="_blank">
+          <div class="item-meta">
+            <span class="badge badge-sp">✨ แนะนำต้องลอง</span>
+            <span class="price-text"><i class="fa-solid fa-ticket"></i> เก็บโค้ดลดเพิ่ม</span>
+          </div>
+          <div class="item-title">แคปหมูดั้งเดิม (ติดมัน / ไม่ติดมัน) กรอบฟู ไม่อมน้ำมัน</div>
+          <div class="item-cta cta-sp">
+            <i class="fa-solid fa-cart-shopping"></i> สั่งซื้อผ่าน Shopee <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+
+        <!-- 3. น้ำพริกหนุ่ม -->
+        <a href="https://s.shopee.co.th/4LItxvgUzo" class="product-item sp-item" target="_blank">
+          <div class="item-meta">
+            <span class="badge badge-sp">🌶️ คู่หูความอร่อย</span>
+            <span class="price-text"><i class="fa-solid fa-fire-flame-curved"></i> ลดราคาพิเศษ</span>
+          </div>
+          <div class="item-title">น้ำพริกหนุ่มสูตรดั้งเดิม เผ็ดมาก เผ็ดน้อย จิ้มฟินเข้ากันสุดๆ</div>
+          <div class="item-cta cta-sp">
+            <i class="fa-solid fa-cart-shopping"></i> สั่งซื้อผ่าน Shopee <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+
+        <!-- 4. มะขามแช่อิ่ม -->
+        <a href="https://s.shopee.co.th/5foHl45ZCc" class="product-item sp-item" target="_blank">
+          <div class="item-meta">
+            <span class="badge badge-sp">🤤 เปรี้ยวอมหวาน แก้ง่วง</span>
+            <span class="price-text"><i class="fa-solid fa-bolt"></i> จัดส่งสดใหม่</span>
+          </div>
+          <div class="item-title">มะขามแช่อิ่มข้อใหญ่ เนื้อแน่นกรอบ ฟรีพริกเกลือสูตรเด็ดแซ่บซี๊ด</div>
+          <div class="item-cta cta-sp">
+            <i class="fa-solid fa-cart-shopping"></i> สั่งซื้อผ่าน Shopee <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+      </div>
+
+      <!-- ปุ่มดูหน้าร้านรวม Shopee -->
+      <a href="https://collshp.com/mr.tapee.food?view=storefront" class="store-link-btn bg-shopee" target="_blank">
+        <i class="fa-solid fa-store main-ico"></i>
+        <div class="store-link-content">
+          <div>ดูหน้ารวมสินค้าทั้งหมดใน Shopee</div>
+          <span class="store-link-sub">รวมของกิน & พิกัดป้ายยาทั้งหมด</span>
+        </div>
+        <i class="fa-solid fa-chevron-right"></i>
+      </a>
+    </section>
+
+    <!-- ==========================================
+         กลุ่มที่ 2: THAIMART AFFILIATE
+         ========================================== -->
+    <section class="aff-group group-thaimart" data-category="thaimart">
+      <div class="group-header">
+        <div class="group-title-wrap">
+          <div class="group-icon icon-thaimart"><i class="fa-solid fa-basket-shopping"></i></div>
+          <div>
+            <div class="group-title">Thaimart สินค้าแบรนด์ไทย</div>
+            <div class="group-sub">ของกิน ของใช้ทั่วไป ของแท้ • ส่งฟรีทุกวัน</div>
+          </div>
+        </div>
+        <span class="count-pill">7 รายการ</span>
+      </div>
+
+      <!-- แถบรหัสแนะนำ Thaimart -->
+      <div class="ref-bar">
+        <span>รหัสแนะนำ: <strong id="tmCode">AF068179</strong></span>
+        <button type="button" class="btn-copy" onclick="copyCode(this)">
+          <i class="fa-regular fa-copy"></i> คัดลอกรหัส
+        </button>
+      </div>
+
+      <div class="product-list">
+        <!-- 1. ปลาร้าบอง -->
+        <a href="https://app.thaimart.com/p/BFZLfpok" class="product-item tm-item" target="_blank">
+          <div class="item-meta">
+            <span class="badge badge-tm">🌶️ แซ่บนัวถึงเครื่อง</span>
+            <span class="price-text"><i class="fa-solid fa-truck-fast"></i> ฿80 • ส่งฟรี</span>
+          </div>
+          <div class="item-title">ปลาร้าบอง ร้านแม่ปุ้ยปลาส้ม (แบบสุก) หอมสมุนไพร</div>
+          <div class="item-cta cta-tm">
+            <i class="fa-solid fa-basket-shopping"></i> สั่งซื้อผ่าน Thaimart <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+
+        <!-- 2. น้ำพริกปลาร้าตาแดง -->
+        <a href="https://app.thaimart.com/p/W4A9wkUW" class="product-item tm-item" target="_blank">
+          <div class="item-meta">
+            <span class="badge badge-tm">🔥 ลด 20% • มี COD</span>
+            <span class="price-text"><i class="fa-solid fa-tag"></i> เริ่มต้น ฿20 • ส่งฟรี</span>
+          </div>
+          <div class="item-title">น้ำพริกปลาร้าตาแดง สูตรแม่หลวงแดง ขนาด 80 กรัม</div>
+          <div class="item-cta cta-tm">
+            <i class="fa-solid fa-basket-shopping"></i> สั่งซื้อผ่าน Thaimart <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+
+        <!-- 3. น้ำพริกเผาผัด -->
+        <a href="https://app.thaimart.com/p/YkD3lQBy" class="product-item tm-item" target="_blank">
+          <div class="item-meta">
+            <span class="badge badge-tm">🎁 เซตสุดคุ้ม แถมฟรี!</span>
+            <span class="price-text"><i class="fa-solid fa-tag"></i> ฿37 • ส่งฟรี</span>
+          </div>
+          <div class="item-title">น้ำพริกเผาผัด สูตรเข้มข้น 90 กรัม แถมฟรี! หมูแดดเดียวทอด 1 ถุง</div>
+          <div class="item-cta cta-tm">
+            <i class="fa-solid fa-basket-shopping"></i> สั่งซื้อผ่าน Thaimart <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+
+        <!-- 4. น้ำพริกปลาจิงจั้ง -->
+        <a href="https://app.thaimart.com/p/6R7cdCx3" class="product-item tm-item" target="_blank">
+          <div class="item-meta">
+            <span class="badge badge-tm">🐟 กรอบอร่อย • มี COD</span>
+            <span class="price-text"><i class="fa-solid fa-tag"></i> ฿49 • ส่งฟรี</span>
+          </div>
+          <div class="item-title">น้ำพริกปลาจิงจั้ง ขนาด 150 กรัม กรอบเคี้ยวเพลิน</div>
+          <div class="item-cta cta-tm">
+            <i class="fa-solid fa-basket-shopping"></i> สั่งซื้อผ่าน Thaimart <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+
+        <!-- 5. น้ำพริกหมูหยอง -->
+        <a href="https://app.thaimart.com/p/Pq6mQz1v" class="product-item tm-item" target="_blank">
+          <div class="item-meta">
+            <span class="badge badge-tm">🐷 ของฝากขอนแก่น มี อย.</span>
+            <span class="price-text"><i class="fa-solid fa-tag"></i> ฿65 • ส่งฟรี</span>
+          </div>
+          <div class="item-title">น้ำพริกหมูหยอง นาย ฮ. ขนาด 100 กรัม หอมกรอบอร่อย</div>
+          <div class="item-cta cta-tm">
+            <i class="fa-solid fa-basket-shopping"></i> สั่งซื้อผ่าน Thaimart <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+
+        <!-- 6. แจ่วบองปลาร้า -->
+        <a href="https://app.thaimart.com/p/KOQMLRUH" class="product-item tm-item" target="_blank">
+          <div class="item-meta">
+            <span class="badge badge-tm">✨ สูตรต้นตำรับ มี อย.</span>
+            <span class="price-text"><i class="fa-solid fa-tag"></i> ฿139 • ส่งฟรี</span>
+          </div>
+          <div class="item-title">แจ่วบองปลาร้า 180 กรัม แบรนด์นัวบ้านคุณยาย</div>
+          <div class="item-cta cta-tm">
+            <i class="fa-solid fa-basket-shopping"></i> สั่งซื้อผ่าน Thaimart <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+
+        <!-- 7. สินค้าลิงก์ ksOEEopo (แก้ชื่อสินค้าตรงนี้ได้) -->
+        <a href="https://app.thaimart.com/p/ksOEEopo" class="product-item tm-item" target="_blank">
+          <div class="item-meta">
+            <span class="badge badge-tm">⭐ สินค้าแนะนำ</span>
+            <span class="price-text"><i class="fa-solid fa-bolt"></i> เช็คราคาโปรโมชั่น</span>
+          </div>
+          <div class="item-title">เมนูแนะนำรสเด็ด คัดพิเศษจาก Thaimart</div>
+          <div class="item-cta cta-tm">
+            <i class="fa-solid fa-basket-shopping"></i> สั่งซื้อผ่าน Thaimart <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+      </div>
+
+      <!-- ปุ่มเข้าหน้าหลัก Thaimart -->
+      <a href="https://app.thaimart.com/" class="store-link-btn bg-thaimart" target="_blank">
+        <i class="fa-solid fa-arrow-up-right-from-square main-ico"></i>
+        <div class="store-link-content">
+          <div>เข้าแอปช้อปสินค้าทั่วไป Thaimart</div>
+          <span class="store-link-sub">ของกิน ของใช้ทั่วไป สินค้าไทยของแท้</span>
+        </div>
+        <i class="fa-solid fa-chevron-right"></i>
+      </a>
+    </section>
+
+    <!-- ==========================================
+         กลุ่มที่ 3: LAZADA & ไทวัสดุ
+         ========================================== -->
+    <section class="aff-group group-others" data-category="others">
+      <div class="group-header">
+        <div class="group-title-wrap">
+          <div class="group-icon icon-others"><i class="fa-solid fa-house-chimney"></i></div>
+          <div>
+            <div class="group-title">ช้อปปิ้งออนไลน์ & ของใช้ในบ้าน</div>
+            <div class="group-sub">Lazada LazMall และ ไทวัสดุ</div>
+          </div>
+        </div>
+        <span class="count-pill">2 ช่องทาง</span>
+      </div>
+
+      <div class="others-stack">
+        <!-- Lazada (ใส่ลิงก์แทน #) -->
+        <a href="#" class="store-link-btn bg-lazada" target="_blank">
+          <i class="fa-solid fa-cart-shopping main-ico"></i>
+          <div class="store-link-content">
+            <div>หน้ารวมสินค้าใน Lazada LazMall</div>
+            <span class="store-link-sub">รับประกันของแท้ • คูปองเงินคืน LazCoins</span>
+          </div>
+          <i class="fa-solid fa-chevron-right"></i>
+        </a>
+
+        <!-- ไทวัสดุ (ใส่ลิงก์แทน #) -->
+        <a href="#" class="store-link-btn bg-thaiwatsadu" target="_blank">
+          <i class="fa-solid fa-screwdriver-wrench main-ico"></i>
+          <div class="store-link-content">
+            <div>ช้อปออนไลน์ ไทวัสดุ (Thai Watsadu)</div>
+            <span class="store-link-sub">วัสดุก่อสร้าง ของแต่งบ้าน อุปกรณ์ช่าง • โปรลดแรง</span>
+          </div>
+          <i class="fa-solid fa-chevron-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- สถิติผู้เข้าชม & Footer -->
     <div class="visitor-box">
       <i class="fa-regular fa-eye"></i>
       <span>ผู้เข้าชมทั้งหมด:</span>
@@ -520,6 +700,33 @@
     </div>
 
   </div>
+
+  <script>
+    function filterGroup(category, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.aff-group').forEach(group => {
+        if (category === 'all' || group.dataset.category === category) {
+          group.classList.remove('hidden');
+        } else {
+          group.classList.add('hidden');
+        }
+      });
+    }
+
+    function copyCode(btn) {
+      const code = document.getElementById('tmCode').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> คัดลอกแล้ว';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fa-regular fa-copy"></i> คัดลอกรหัส';
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+  </script>
 
 </body>
 </html>
